@@ -1,0 +1,6 @@
+# Futoshiki Solver — Requirements
+# Python 3.7+ required. No external libraries needed for the core solvers.
+
+# Optional: install these for verification / extended features
+# pysat>=0.1.8.dev10    # SAT solver for KB verification
+# z3-solver>=4.12       # SMT solver for cross-validation

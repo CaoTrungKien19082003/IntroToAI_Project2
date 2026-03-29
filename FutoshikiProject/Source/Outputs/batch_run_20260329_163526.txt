@@ -1,0 +1,118 @@
+Futoshiki Batch Run — 2026-03-29 16:29:00
+Timeout: 60s per task (hard-kill via multiprocessing)
+======================================================================
+
+input-01.txt  [4x4, 7 given]
+  FC                     ✓  0.1578s  inferences=26  iterations=3
+  BC                     ✓  0.1435s  inferences=35  backtracks=3
+  A*                     ✓  0.1425s  expansions=1  generated=0
+  BT                     ✓  0.1432s  nodes_explored=14  backtracks=5
+  BF                     ✓  0.1443s  rows_evaluated=6
+
+input-02.txt  [4x4, 6 given]
+  FC                     ✓  0.1419s  inferences=28  iterations=3
+  BC                     ✓  0.1398s  inferences=33  backtracks=2
+  A*                     ✓  0.1414s  expansions=1  generated=0
+  BT                     ✓  0.1485s  nodes_explored=12  backtracks=1
+  BF                     ✓  0.1440s  rows_evaluated=6
+
+input-03.txt  [4x4, 5 given]
+  FC                     ✓  0.1417s  inferences=30  iterations=3
+  BC                     ✓  0.1432s  inferences=43  backtracks=4
+  A*                     ✓  0.1481s  expansions=1  generated=0
+  BT                     ✓  0.1413s  nodes_explored=15  backtracks=4
+  BF                     ✓  0.1436s  rows_evaluated=6
+
+input-04.txt  [5x5, 9 given]
+  FC                     ✓  0.1418s  inferences=60  iterations=3
+  BC                     ✓  0.1441s  inferences=87  backtracks=7
+  A*                     ✓  0.1448s  expansions=1  generated=0
+  BT                     ✓  0.1450s  nodes_explored=17  backtracks=0
+  BF                     ✓  0.1439s  rows_evaluated=6
+
+input-05.txt  [5x5, 8 given]
+  FC                     ✓  0.1440s  inferences=66  iterations=3
+  BC                     ✓  0.1407s  inferences=90  backtracks=8
+  A*                     ✓  0.1441s  expansions=1  generated=0
+  BT                     ✓  0.1441s  nodes_explored=23  backtracks=5
+  BF                     ✓  0.1475s  rows_evaluated=11
+
+input-06.txt  [5x5, 7 given]
+  FC                     ✓  0.1412s  inferences=69  iterations=3
+  BC                     ✓  0.1445s  inferences=243  backtracks=37
+  A*                     ✓  0.1413s  expansions=1  generated=0
+  BT                     ✓  0.1433s  nodes_explored=22  backtracks=7
+  BF                     ✓  0.1441s  rows_evaluated=21
+
+input-07.txt  [6x6, 11 given]
+  FC                     ✓  0.1453s  inferences=120  iterations=6
+  BC                     ✓  0.1419s  inferences=207  backtracks=20
+  A*                     ✓  0.1433s  expansions=2  generated=2
+  BT                     ✓  0.1408s  nodes_explored=26  backtracks=2
+  BF                     ✓  0.1448s  rows_evaluated=48
+
+input-08.txt  [6x6, 11 given]
+  FC                     ✓  0.1499s  inferences=117  iterations=9
+  BC                     ✓  0.1460s  inferences=1153  backtracks=176
+  A*                     ✓  0.1439s  expansions=3  generated=4
+  BT                     ✓  0.1472s  nodes_explored=101  backtracks=78
+  BF                     ✓  0.1472s  rows_evaluated=30
+
+input-09.txt  [7x7, 19 given]
+  FC                     ✓  0.1451s  inferences=170  iterations=4
+  BC                     ✓  0.1466s  inferences=900  backtracks=112
+  A*                     ✓  0.1421s  expansions=1  generated=0
+  BT                     ✓  0.1421s  nodes_explored=60  backtracks=34
+  BF                     ✓  0.1988s  rows_evaluated=324
+
+input-10.txt  [9x9, 33 given]
+  FC                     ✓  0.1417s  inferences=370  iterations=5
+  BC                     ✓  0.1657s  inferences=26858  backtracks=2960
+  A*                     ✓  0.1477s  expansions=1  generated=0
+  BT                     ✓  0.1562s  nodes_explored=755  backtracks=744
+  BF                     ✓  7.8026s  rows_evaluated=109563
+
+input-11.txt  [4x4, 1 given]
+  FC                     ✓  0.1439s  inferences=57  iterations=10
+  BC                     ✓  0.1429s  inferences=834  backtracks=199
+  A*                     ✓  0.1432s  expansions=2  generated=1
+  BT                     ✓  0.1432s  nodes_explored=58  backtracks=56
+  BF                     ✓  0.1418s  rows_evaluated=37
+
+input-12.txt  [5x5, 1 given]
+  FC                     ✓  0.1491s  inferences=110  iterations=17
+  BC                     ✓  0.1687s  inferences=25692  backtracks=5124
+  A*                     ✓  0.1451s  expansions=2  generated=1
+  BT                     ✓  0.1652s  nodes_explored=2816  backtracks=3780
+  BF                     ✓  0.1716s  rows_evaluated=610
+
+input-13.txt  [6x6, 2 given]
+  FC                     ✓  0.1429s  inferences=146  iterations=13
+  BC                     ✓  0.1517s  inferences=12298  backtracks=2030
+  A*                     ✓  0.1443s  expansions=2  generated=1
+  BT                     ✓  0.2749s  nodes_explored=14971  backtracks=17877
+  BF                     ✓  0.2769s  rows_evaluated=319
+
+input-14.txt  [7x7, 5 given]
+  FC                     ✓  0.1427s  inferences=300  iterations=19
+  BC                     ✓  8.6608s  inferences=11020347  backtracks=1574310
+  A*                     ✓  0.1487s  expansions=4  generated=3
+  BT                     ✓  4.1096s  nodes_explored=341283  backtracks=434705
+  BF                     ✓  58.1037s  rows_evaluated=977480
+
+input-15.txt  [8x8, 5 given]
+  FC                     ✓  0.1732s  inferences=476  iterations=66
+  BC                     ✓  5.0693s  inferences=6279598  backtracks=784917
+  A*                     ✓  0.1952s  expansions=10  generated=19
+  BT                     ✓  13.7712s  nodes_explored=1267666  backtracks=1677445
+  BF                     ✓  38.3118s  rows_evaluated=102715
+
+input-16.txt  [9x9, 6 given]
+  FC                     ✓  0.1558s  inferences=496  iterations=48
+  BC                     ⏱  >60s
+  A*                     ✓  0.1819s  expansions=16  generated=32
+  BT                     ⏱  >60s
+  BF                     ⏱  >60s
+
+======================================================================
+Run complete.

@@ -1,0 +1,17 @@
+Puzzle,Size,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,Status_FC,Status_BC,Status_A*,Status_BT,Status_BF,Time_FC,Time_BC,Time_A*,Time_BT,Time_BF,Best_Solved_Time
+input-01.txt,4×4,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.157767,0.143492,0.142473,0.143206,0.144261,0.142473
+input-02.txt,4×4,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.141898,0.139833,0.141387,0.148466,0.144009,0.139833
+input-03.txt,4×4,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.141707,0.143187,0.148091,0.141293,0.143581,0.141293
+input-04.txt,5×5,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.141755,0.144104,0.144758,0.144963,0.143903,0.141755
+input-05.txt,5×5,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.144037,0.140684,0.144112,0.144128,0.147500,0.140684
+input-06.txt,5×5,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.141159,0.144521,0.141338,0.143275,0.144107,0.141159
+input-07.txt,6×6,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.145296,0.141881,0.143283,0.140796,0.144772,0.140796
+input-08.txt,6×6,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.149895,0.145998,0.143944,0.147174,0.147179,0.143944
+input-09.txt,7×7,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.145107,0.146561,0.142117,0.142147,0.198766,0.142117
+input-10.txt,9×9,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.141670,0.165694,0.147657,0.156223,7.802556,0.141670
+input-11.txt,4×4,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.143936,0.142912,0.143206,0.143156,0.141821,0.141821
+input-12.txt,5×5,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.149138,0.168714,0.145106,0.165192,0.171576,0.145106
+input-13.txt,6×6,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.142865,0.151716,0.144293,0.274943,0.276871,0.142865
+input-14.txt,7×7,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.142700,8.660803,0.148683,4.109626,58.103722,0.142700
+input-15.txt,8×8,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,solved,solved,solved,solved,0.173221,5.069318,0.195196,13.771223,38.311797,0.173221
+input-16.txt,9×9,Forward Chaining,Backward Chaining,A* Search,Backtracking,Brute Force,solved,timeout,solved,timeout,timeout,0.155805,>60,0.181897,>60,>60,0.155805
