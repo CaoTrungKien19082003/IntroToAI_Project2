@@ -1,0 +1,134 @@
+Futoshiki Batch Run — 2026-04-11 12:27:52
+Timeout: 60s per task (hard-kill via multiprocessing)
+======================================================================
+
+input-01.txt  [4x4, 7 given]
+  FC                     ✓  0.1677s  inferences=26  iterations=3
+  BC                     ✓  0.1635s  inferences=35  backtracks=3
+  A*                     ✓  0.1583s  expansions=1  generated=0
+  BT                     ✓  0.1680s  nodes_explored=14  backtracks=5
+  BF                     ✓  0.1620s  rows_evaluated=6
+  Saved: b:\FutoshikiProject\Source\Outputs\output-01.txt
+
+input-02.txt  [4x4, 6 given]
+  FC                     ✓  0.1554s  inferences=28  iterations=3
+  BC                     ✓  0.1557s  inferences=33  backtracks=2
+  A*                     ✓  0.1546s  expansions=1  generated=0
+  BT                     ✓  0.1588s  nodes_explored=12  backtracks=1
+  BF                     ✓  0.1554s  rows_evaluated=6
+  Saved: b:\FutoshikiProject\Source\Outputs\output-02.txt
+
+input-03.txt  [4x4, 5 given]
+  FC                     ✓  0.1517s  inferences=30  iterations=3
+  BC                     ✓  0.1561s  inferences=43  backtracks=4
+  A*                     ✓  0.1564s  expansions=1  generated=0
+  BT                     ✓  0.1651s  nodes_explored=15  backtracks=4
+  BF                     ✓  0.1603s  rows_evaluated=6
+  Saved: b:\FutoshikiProject\Source\Outputs\output-03.txt
+
+input-04.txt  [5x5, 9 given]
+  FC                     ✓  0.1527s  inferences=60  iterations=3
+  BC                     ✓  0.1596s  inferences=87  backtracks=7
+  A*                     ✓  0.1548s  expansions=1  generated=0
+  BT                     ✓  0.1596s  nodes_explored=17  backtracks=0
+  BF                     ✓  1.3889s  rows_evaluated=6
+  Saved: b:\FutoshikiProject\Source\Outputs\output-04.txt
+
+input-05.txt  [5x5, 8 given]
+  FC                     ✓  0.1518s  inferences=66  iterations=3
+  BC                     ✓  0.1592s  inferences=90  backtracks=8
+  A*                     ✓  0.1701s  expansions=1  generated=0
+  BT                     ✓  0.1592s  nodes_explored=23  backtracks=5
+  BF                     ✓  0.1539s  rows_evaluated=11
+  Saved: b:\FutoshikiProject\Source\Outputs\output-05.txt
+
+input-06.txt  [5x5, 7 given]
+  FC                     ✓  0.1554s  inferences=69  iterations=3
+  BC                     ✓  0.1537s  inferences=243  backtracks=37
+  A*                     ✓  0.1699s  expansions=1  generated=0
+  BT                     ✓  0.1531s  nodes_explored=22  backtracks=7
+  BF                     ✓  0.1578s  rows_evaluated=21
+  Saved: b:\FutoshikiProject\Source\Outputs\output-06.txt
+
+input-07.txt  [6x6, 11 given]
+  FC                     ✓  0.1592s  inferences=120  iterations=6
+  BC                     ✓  0.1538s  inferences=207  backtracks=20
+  A*                     ✓  0.1581s  expansions=2  generated=2
+  BT                     ✓  0.1543s  nodes_explored=26  backtracks=2
+  BF                     ✓  0.1589s  rows_evaluated=48
+  Saved: b:\FutoshikiProject\Source\Outputs\output-07.txt
+
+input-08.txt  [6x6, 11 given]
+  FC                     ✓  0.1583s  inferences=117  iterations=9
+  BC                     ✓  0.1550s  inferences=1153  backtracks=176
+  A*                     ✓  0.1563s  expansions=3  generated=4
+  BT                     ✓  0.1612s  nodes_explored=101  backtracks=78
+  BF                     ✓  0.1619s  rows_evaluated=30
+  Saved: b:\FutoshikiProject\Source\Outputs\output-08.txt
+
+input-09.txt  [7x7, 19 given]
+  FC                     ✓  0.1518s  inferences=170  iterations=4
+  BC                     ✓  0.1530s  inferences=900  backtracks=112
+  A*                     ✓  0.1545s  expansions=1  generated=0
+  BT                     ✓  0.1694s  nodes_explored=60  backtracks=34
+  BF                     ✓  0.2111s  rows_evaluated=324
+  Saved: b:\FutoshikiProject\Source\Outputs\output-09.txt
+
+input-10.txt  [9x9, 33 given]
+  FC                     ✓  0.1548s  inferences=370  iterations=5
+  BC                     ✓  0.1728s  inferences=26858  backtracks=2960
+  A*                     ✓  0.1566s  expansions=1  generated=0
+  BT                     ✓  0.1664s  nodes_explored=755  backtracks=744
+  BF                     ✓  8.1730s  rows_evaluated=109563
+  Saved: b:\FutoshikiProject\Source\Outputs\output-10.txt
+
+input-11.txt  [4x4, 1 given]
+  FC                     ✓  0.1536s  inferences=57  iterations=10
+  BC                     ✓  0.1519s  inferences=834  backtracks=199
+  A*                     ✓  0.1556s  expansions=2  generated=1
+  BT                     ✓  0.1530s  nodes_explored=58  backtracks=56
+  BF                     ✓  0.1513s  rows_evaluated=37
+  Saved: b:\FutoshikiProject\Source\Outputs\output-11.txt
+
+input-12.txt  [5x5, 1 given]
+  FC                     ✓  0.1526s  inferences=110  iterations=17
+  BC                     ✓  0.1712s  inferences=25692  backtracks=5124
+  A*                     ✓  0.1573s  expansions=2  generated=1
+  BT                     ✓  0.1938s  nodes_explored=2816  backtracks=3780
+  BF                     ✓  0.1837s  rows_evaluated=610
+  Saved: b:\FutoshikiProject\Source\Outputs\output-12.txt
+
+input-13.txt  [6x6, 2 given]
+  FC                     ✓  0.2488s  inferences=146  iterations=13
+  BC                     ✓  0.1604s  inferences=12298  backtracks=2030
+  A*                     ✓  0.1577s  expansions=2  generated=1
+  BT                     ✓  0.2894s  nodes_explored=14971  backtracks=17877
+  BF                     ✓  0.2829s  rows_evaluated=319
+  Saved: b:\FutoshikiProject\Source\Outputs\output-13.txt
+
+input-14.txt  [7x7, 5 given]
+  FC                     ✓  0.1569s  inferences=300  iterations=19
+  BC                     ✓  8.9066s  inferences=11020347  backtracks=1574310
+  A*                     ✓  0.1744s  expansions=4  generated=3
+  BT                     ✓  4.4877s  nodes_explored=341283  backtracks=434705
+  BF                     ✓  55.9925s  rows_evaluated=977480
+  Saved: b:\FutoshikiProject\Source\Outputs\output-14.txt
+
+input-15.txt  [8x8, 5 given]
+  FC                     ✓  0.1670s  inferences=476  iterations=66
+  BC                     ✓  5.7301s  inferences=6279598  backtracks=784917
+  A*                     ✓  0.1683s  expansions=10  generated=19
+  BT                     ✓  15.7118s  nodes_explored=1267666  backtracks=1677445
+  BF                     ✓  38.7431s  rows_evaluated=102715
+  Saved: b:\FutoshikiProject\Source\Outputs\output-15.txt
+
+input-16.txt  [9x9, 6 given]
+  FC                     ✓  0.1680s  inferences=496  iterations=48
+  BC                     ⏱  >60s
+  A*                     ✓  0.1979s  expansions=16  generated=32
+  BT                     ⏱  >60s
+  BF                     ⏱  >60s
+  Saved: b:\FutoshikiProject\Source\Outputs\output-16.txt
+
+======================================================================
+Run complete.

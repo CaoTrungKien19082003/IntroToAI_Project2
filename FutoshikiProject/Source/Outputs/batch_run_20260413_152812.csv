@@ -1,0 +1,17 @@
+Puzzle,Size,Status_FC,Status_BC,Status_A*,Status_BT,Status_BF,Time_FC(s),Time_BC(s),Time_A*(s),Time_BT(s),Time_BF(s),Best_Solved_Time(s),Output_Saved
+input-01.txt,4x4,solved,solved,solved,solved,solved,0.162639,0.145818,0.145770,0.147914,0.148565,0.15,Yes
+input-02.txt,4x4,solved,solved,solved,solved,solved,0.144527,0.150317,0.148709,0.145671,0.146247,0.14,Yes
+input-03.txt,4x4,solved,solved,solved,solved,solved,0.144799,0.144289,0.148312,0.147451,0.536674,0.14,Yes
+input-04.txt,5x5,solved,solved,solved,solved,solved,0.146796,0.145693,0.147329,0.148259,0.144682,0.14,Yes
+input-05.txt,5x5,solved,solved,solved,solved,solved,0.145117,0.145096,0.147377,0.148131,0.149910,0.15,Yes
+input-06.txt,5x5,solved,solved,solved,solved,solved,0.145310,0.144595,0.147565,0.148902,0.146996,0.14,Yes
+input-07.txt,6x6,solved,solved,solved,solved,solved,0.149157,0.145590,0.143556,0.148476,0.150194,0.14,Yes
+input-08.txt,6x6,solved,solved,solved,solved,solved,0.146375,0.151289,0.147774,0.147070,0.153372,0.15,Yes
+input-09.txt,7x7,solved,solved,solved,solved,solved,0.149384,0.144693,0.146557,0.144967,0.200594,0.14,Yes
+input-10.txt,9x9,solved,solved,solved,solved,solved,0.152407,0.169673,0.147631,0.156632,7.870546,0.15,Yes
+input-11.txt,4x4,solved,solved,solved,solved,solved,0.145569,0.146296,0.145658,0.146490,0.147790,0.15,Yes
+input-12.txt,5x5,solved,solved,solved,solved,solved,0.145605,0.165300,0.148735,0.172330,0.179800,0.15,Yes
+input-13.txt,6x6,solved,solved,solved,solved,solved,0.149478,0.153761,0.148703,0.282880,0.275571,0.15,Yes
+input-14.txt,7x7,solved,solved,solved,solved,timeout,0.148866,8.694522,0.160474,4.140893,>60,0.15,Yes
+input-15.txt,8x8,solved,solved,solved,solved,solved,0.159641,5.602640,0.393254,16.131568,51.304106,0.16,Yes
+input-16.txt,9x9,solved,timeout,solved,timeout,timeout,0.156688,>60,5.552899,>60,>60,0.16,Yes

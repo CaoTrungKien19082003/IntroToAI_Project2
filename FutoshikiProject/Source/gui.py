@@ -1,20 +1,3 @@
-"""
-gui.py - Futoshiki Solver GUI
-
-A rich tkinter interface with:
-  • Interactive Futoshiki board rendered on canvas
-  • Step-by-step inference display with colour-coded highlighting
-  • Algorithm selector (FC, BC, A*, BT, BF)
-  • Puzzle file selector
-  • Animated auto-solve with variable speed
-  • Domain inspector: click any cell to see its remaining values
-  • KB log panel with scrollable history
-
-Run with:
-  python gui.py
-  python gui.py Inputs/input-01.txt
-"""
-
 import tkinter as tk
 from tkinter import ttk, filedialog, scrolledtext, messagebox
 import os, sys, time, threading, datetime, csv, traceback
@@ -33,7 +16,7 @@ from batch_worker import run_solver_task
 
 
 # ──────────────────────────────────────────────
-# Colour palette  (dark industrial theme)
+# Colour palette
 # ──────────────────────────────────────────────
 BG          = "#0f1117"   # near-black background
 PANEL_BG    = "#161b22"   # panel background
@@ -660,6 +643,7 @@ class BatchRunWindow(tk.Toplevel):
                 self._update_row(fname, algo_key, row_results)
 
             self._finalise_row(fname, row_results)
+            self._save_batch_output(fpath, row_results)   # ← write output file
 
         self._append_log("\n" + "═" * 60, "hdr")
         self._append_log(
@@ -769,16 +753,17 @@ class BatchRunWindow(tk.Toplevel):
         csv_path = os.path.join(self._output_dir, f"batch_run_{ts}.csv")
         with open(csv_path, "w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f)
-            writer.writerow(["Puzzle", "Size"] +
-                            [n for _, (n, _) in BATCH_SOLVERS.items()] +
-                            ["Status_FC","Status_BC","Status_A*","Status_BT","Status_BF",
-                             "Time_FC","Time_BC","Time_A*","Time_BT","Time_BF",
-                             "Best_Solved_Time"])
+            writer.writerow([
+                "Puzzle", "Size",
+                "Status_FC", "Status_BC", "Status_A*", "Status_BT", "Status_BF",
+                "Time_FC(s)", "Time_BC(s)", "Time_A*(s)", "Time_BT(s)", "Time_BF(s)",
+                "Best_Solved_Time(s)", "Output_Saved",
+            ])
             for fpath in self._file_list:
                 fname = os.path.basename(fpath)
                 try:
                     p = FutoshikiPuzzle.from_file(fpath)
-                    size = f"{p.n}×{p.n}"
+                    size = f"{p.n}x{p.n}"
                 except Exception:
                     size = "?"
                 statuses, times = [], []
@@ -786,19 +771,52 @@ class BatchRunWindow(tk.Toplevel):
                     r = self._results.get((fname, k), {})
                     statuses.append(r.get("status", "pending"))
                     t = r.get("elapsed", 0)
-                    times.append(f"{t:.6f}" if r.get("status") != "timeout" else f">{TIMEOUT_SECONDS}")
-                solved_times = [r["elapsed"] for k in self.ALGO_KEYS
-                                if (r := self._results.get((fname, k), {})).get("status") == "solved"]
-                best = f"{min(solved_times):.6f}" if solved_times else ""
-                writer.writerow([fname, size] +
-                                [n for _, (n, _) in BATCH_SOLVERS.items()] +
-                                statuses + times + [best])
+                    times.append(
+                        f"{t:.6f}" if r.get("status") != "timeout"
+                        else f">{TIMEOUT_SECONDS}"
+                    )
+                solved_times = [
+                    self._results[(fname, k)]["elapsed"]
+                    for k in self.ALGO_KEYS
+                    if self._results.get((fname, k), {}).get("status") == "solved"
+                ]
+                best = f"{min(solved_times):.2f}" if solved_times else ""
+                stem      = os.path.splitext(fname)[0]
+                out_name  = stem.replace("input", "output") + ".txt"
+                out_saved = "Yes" if os.path.isfile(
+                    os.path.join(self._output_dir, out_name)) else "No"
+                writer.writerow(
+                    [fname, size] + statuses + times + [best, out_saved]
+                )
 
         # ── Confirmation ──────────────────────────────────────────────
         msg = f"Log saved:\n  {txt_path}\n  {csv_path}"
         messagebox.showinfo("Saved", msg, parent=self)
 
     # ------------------------------------------------------------------
+
+    def _save_batch_output(self, fpath: str, row_results: dict):
+        """Save output-XX.txt for the first algorithm that solved this puzzle."""
+        try:
+            puzzle = FutoshikiPuzzle.from_file(fpath)
+        except Exception:
+            return
+        for algo_key in self.ALGO_KEYS:
+            if row_results.get(algo_key, {}).get("status") == "solved":
+                try:
+                    sol = BATCH_SOLVERS[algo_key][1](puzzle).solve()
+                    if sol and puzzle.is_valid(sol):
+                        os.makedirs(self._output_dir, exist_ok=True)
+                        stem     = os.path.splitext(os.path.basename(fpath))[0]
+                        out_name = stem.replace("input", "output") + ".txt"
+                        out_path = os.path.join(self._output_dir, out_name)
+                        puzzle.save_solution(sol, out_path)
+                        self._append_log(
+                            f"    Saved → {os.path.basename(out_path)}", "ok")
+                        self._log_lines.append(f"  Saved: {out_path}")
+                except Exception as e:
+                    self._append_log(f"    Save failed: {e}", "err")
+                break
 
     def _cancel(self):
         self._cancelled.set()
@@ -824,6 +842,7 @@ class FutoshikiGUI:
         self._running    = False
         self._start_time = 0.0
         self._algo_name  = "Forward Chaining"
+        self._current_file: Optional[str] = None
 
         root.title("Futoshiki Solver — FOL Inference Visualiser")
         root.configure(bg=BG)
@@ -1006,6 +1025,7 @@ class FutoshikiGUI:
             messagebox.showerror("Load error", str(e))
             return
         self.puzzle = puzzle
+        self._current_file = path
         self._rebuild_board()
         self._on_algo_change()
         n = puzzle.n
@@ -1031,7 +1051,10 @@ class FutoshikiGUI:
         if not self._file_list:
             messagebox.showwarning("No puzzles", "No input-*.txt files found in Inputs/.")
             return
-        out_dir = os.path.join(os.path.dirname(__file__), "Outputs")
+        inp_parent = os.path.dirname(os.path.dirname(
+            os.path.abspath(self._file_list[0])))
+        out_dir = os.path.join(inp_parent, "Outputs")
+        os.makedirs(out_dir, exist_ok=True)
         BatchRunWindow(self.root, self._file_list, out_dir)
 
     def _on_algo_change(self):
@@ -1079,11 +1102,34 @@ class FutoshikiGUI:
             self._solve_btn.config(state="normal")
             self._pause_btn.config(state="disabled")
             self._set_status(f"✓ {step.description}  [{elapsed:.4f}s]")
+            self._save_current_solution(step.grid)   # ← write output file
 
         if step.kind == "conflict":
             self._running = False
             self._solve_btn.config(state="normal")
             self._pause_btn.config(state="disabled")
+
+    def _save_current_solution(self, grid):
+        """Write Outputs/output-XX.txt whenever a solve completes in the GUI."""
+        if self.puzzle is None or not self._current_file:
+            return
+        try:
+            inp_abs   = os.path.abspath(self._current_file)
+            inp_dir   = os.path.dirname(inp_abs)
+            # Outputs/ lives one level up from Inputs/  (Source/Outputs/)
+            out_dir   = os.path.join(os.path.dirname(inp_dir), "Outputs")
+            if not os.path.isdir(os.path.dirname(inp_dir)):
+                out_dir = os.path.join(inp_dir, "Outputs")
+            os.makedirs(out_dir, exist_ok=True)
+            basename  = os.path.splitext(os.path.basename(inp_abs))[0]
+            out_name  = basename.replace("input", "output") + ".txt"
+            out_path  = os.path.join(out_dir, out_name)
+            self.puzzle.save_solution(grid, out_path)
+            # Append save notice to current status
+            cur = self._status_var.get()
+            self._status_var.set(cur + f"  |  Saved → {os.path.basename(out_path)}")
+        except Exception as e:
+            self._set_status(f"Warning: could not save output: {e}")
 
     def _start_auto(self):
         if self.puzzle is None:

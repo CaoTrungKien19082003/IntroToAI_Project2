@@ -701,7 +701,12 @@ def _astar_propagate_steps(puzzle, domains, n):
 # ══════════════════════════════════════════════
 
 def astar_steps(puzzle: FutoshikiPuzzle) -> Generator[Step, None, None]:
-    """Emit key A* expansion steps (not every heap operation to keep it readable)."""
+    """
+    Emit key A* expansion steps for the GUI visualiser.
+
+    Heuristic h(n) = number of cells with |domain| > 1.
+    Forward-checking is used for successor generation only (separate from h).
+    """
     import heapq
     n = puzzle.n
 
